@@ -1,0 +1,11 @@
+.blood/
+target/
+models/
+*.onnx
+*.pdparams
+*.pdmodel
+*.gguf
+*.bin
+*.pdf
+__pycache__/
+.DS_Store

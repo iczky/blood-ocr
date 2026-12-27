@@ -1,0 +1,19 @@
+namespace blood_ocr
+
+pub fn banner() -> str {
+    "blood-ocr v0.1.0 (target: PP-OCRv6 tiny/small pure-Blood CPU inference)\n"
+}
+
+/// Folded ReLU activation used in lightweight OCR backbones.
+pub fn relu(x: f64) -> f64 {
+    if x > 0.0 { x } else { 0.0 }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(banner())?
+}
+
+test "relu clamps negatives to zero" {
+    assert relu(-3.5) == 0.0
+    assert relu(2.25) == 2.25
+}
